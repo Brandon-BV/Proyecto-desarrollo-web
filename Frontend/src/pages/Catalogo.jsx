@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import TarjetaAuto from '../components/TarjetaAuto'
 
 function Catalogo() {
   const [autos, setAutos] = useState([])
+  const [autos, setAutos] = useState([])
   const [mensaje, setMensaje] = useState('')
   const [error, setError] = useState('')
 
-  // puse esto "useEffect" que ejecuta automaticamente una sola vez cuando se abre la pag
-  //del catalogo ([] al final). Hace una peticion get al backend 
-  //usando [...autosIniciales,...data], mantiene los de prueba + autos nuevos
+  // cargar autos desde la API al abrir la pagina
   useEffect(() => {
     fetch('http://127.0.0.1:8000/api/autos/')
       .then(res => {
@@ -32,7 +32,14 @@ function Catalogo() {
       return
     }
 
+    const token = localStorage.getItem('token')
+    if (!token){
+      setError('Debes iniciar sesión para eliminar un auto.')
+      return
+    }
+
     try {
+      const token = localStorage.getItem('token')
       const res = await fetch(`http://127.0.0.1:8000/api/autos/${id}/`, {
         method: 'DELETE',
         headers: {
@@ -61,8 +68,15 @@ function Catalogo() {
   return (
     <section className="seccion">
       <div className="container">
-        <h1 className="mb-1">Catálogo</h1>
-        <p className="texto-gris mb-4">{autos.length} vehículos disponibles</p>
+        <div className="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h1 className="mb-1">Catálogo</h1>
+            <p className="texto-gris mb-0">{autos.length} vehículos disponibles</p>
+          </div>
+          <Link to="/registrar" className="btn btn-amarillo">
+            + Crear auto
+          </Link>
+        </div>
 
         {mensaje && <div className="alert alert-success">{mensaje}</div>}
         {error && <div className="alert alert-danger">{error}</div>}
