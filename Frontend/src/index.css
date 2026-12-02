@@ -1,0 +1,175 @@
+:root {
+  --negro: #202020;
+  --negro-oscuro: #181818;
+  --gris-claro: #f5f5f5;
+  --gris-texto: #7d7d7d;
+  --amarillo: #ffc000;
+  --amarillo-oscuro: #917300;
+}
+
+body {
+  color: var(--negro);
+  background: #fff;
+}
+
+h1, h2, h3, h4, h5, .titulo {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+  font-weight: 400;
+}
+
+/* esquinas rectas en todo */
+.card, .btn, img, .form-control {
+  border-radius: 0 !important;
+}
+
+/* navbar */
+.barra {
+  background: var(--negro-oscuro);
+  min-height: 64px;
+}
+
+.barra .nav-link {
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+}
+
+.barra .nav-link:hover,
+.barra .nav-link.active {
+  color: var(--amarillo);
+}
+
+.marca {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* botón principal, solo uno por pantalla */
+.btn-amarillo {
+  background: var(--amarillo);
+  color: var(--negro);
+  border: none;
+  padding: 16px 24px;
+  text-transform: uppercase;
+}
+
+.btn-amarillo:hover {
+  background: var(--amarillo-oscuro);
+  color: #fff;
+}
+
+/* portada del inicio */
+.portada {
+  min-height: 85vh;
+  background: var(--negro) url('/autos/portada.jpg') center / cover no-repeat;
+  color: #fff;
+  display: flex;
+  align-items: flex-end;
+  padding: 80px 0;
+}
+
+.portada h1 {
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 0.92;
+}
+
+.seccion {
+  padding: 80px 0;
+}
+
+.seccion-gris {
+  background: var(--gris-claro);
+}
+
+/* tarjetas de autos */
+.tarjeta-auto {
+  border: none;
+  background: var(--gris-claro);
+}
+
+.seccion-gris .tarjeta-auto {
+  background: #fff;
+}
+
+.tarjeta-auto-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.tarjeta-auto .precio {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.6rem;
+}
+
+.texto-gris {
+  color: var(--gris-texto);
+}
+
+/* footer */
+.pie {
+  background: var(--negro-oscuro);
+  color: #fff;
+  padding: 48px 0 24px;
+  font-size: 14px;
+}
+
+.pie p {
+  margin: 0 0 6px;
+}
+
+.pie-titulo {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+  font-size: 1.1rem;
+  margin-bottom: 12px !important;
+}
+
+.pie ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pie li {
+  margin-bottom: 6px;
+}
+
+.pie address {
+  margin: 0;
+  font-style: normal;
+}
+
+.pie a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.pie a:hover {
+  color: var(--amarillo);
+}
+
+.pie-derechos {
+  margin-top: 32px !important;
+  padding-top: 16px;
+  border-top: 1px solid #494949;
+  text-align: center;
+  font-size: 12px;
+  color: var(--gris-texto);
+}
+
+/* deja el footer abajo aunque la página tenga poco contenido */
+main {
+  min-height: calc(100vh - 64px);
+}
+
+@media (max-width: 767px) {
+  .pie {
+    text-align: center;
+  }
+}
