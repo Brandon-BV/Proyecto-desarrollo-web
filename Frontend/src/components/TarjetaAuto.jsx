@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 function TarjetaAuto({ auto }) {
   return (
     <div className="card h-100 tarjeta-auto">
@@ -10,7 +12,10 @@ function TarjetaAuto({ auto }) {
         <p className="texto-gris small mb-1">{auto.anio} · {auto.combustible}</p>
         <h5 className="card-title">{auto.marca} {auto.modelo}</h5>
         <p className="mb-2">{auto.kilometraje.toLocaleString('es-CL')} km</p>
-        <p className="precio mb-0">${auto.precio.toLocaleString('es-CL')}</p>
+        <p className="precio mb-3">${auto.precio.toLocaleString('es-CL')}</p>
+        <Link to={`/editar/${auto.id}`} className="btn btn-sm btn-outline-dark">
+          Editar
+        </Link>
       </div>
     </div>
   )
