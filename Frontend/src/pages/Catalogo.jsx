@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react'
-import autosIniciales from '../data/autos'
 import TarjetaAuto from '../components/TarjetaAuto'
 
 function Catalogo() {
-  const [autos, setAutos] = useState(autosIniciales)
+  const [autos, setAutos] = useState([])
   const [mensaje, setMensaje] = useState('')
   const [error, setError] = useState('')
 
@@ -12,8 +11,10 @@ function Catalogo() {
   //usando [...autosIniciales,...data], mantiene los de prueba + autos nuevos
   useEffect(() => {
     fetch('http://127.0.0.1:8000/api/autos/')
-      .then(res => res.json())
-      .then(data => setAutos([...autosIniciales, ...data]))
+      .then(res => {
+        if (!res.ok) throw new Error('Error al cargar')
+        return res.json()})
+      .then(data => setAutos(data))
       .catch(() => setError('No se pudieron cargar los autos.'))
   }, [])
 
@@ -25,10 +26,24 @@ function Catalogo() {
     setMensaje('')
     setError('')
 
+    const token = localStorage.getItem('token')
+    if (!token){
+      setError('Debes iniciar sesión para eliminar un auto.')
+      return
+    }
+
     try {
       const res = await fetch(`http://127.0.0.1:8000/api/autos/${id}/`, {
         method: 'DELETE',
+        headers: {
+          'Authorization': `Token ${token}`,
+        },
       })
+
+      if (!res.status == 401) {
+        setError('Sesión inválida. Vuelve a iniciar sesión.')
+        return
+      }
 
       if (!res.ok) {
         throw new Error('Error al eliminar')
