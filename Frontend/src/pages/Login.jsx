@@ -6,7 +6,7 @@ function Login() {
   const [contrasena, setContrasena] = useState('')
   const [mensaje, setMensaje] = useState('')
   const [error, setError] = useState('')
-
+  
   const navigate = useNavigate()
   const usuarioGuardado = localStorage.getItem('usuario')
 

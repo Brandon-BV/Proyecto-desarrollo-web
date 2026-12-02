@@ -20,6 +20,12 @@ function RegistrarAuto() {
     setMensaje('')
     setError('')
 
+    const token = localStorage.getItem('token')
+    if (!token){
+      setError('Debes iniciar sesión para registrar un auto.')
+      return
+    }
+
     const nuevoAuto = {
       marca,
       modelo,
@@ -42,6 +48,11 @@ function RegistrarAuto() {
         },
         body: JSON.stringify(nuevoAuto),
       })
+
+      if (!res.status == 401) {
+        setError('Sesión inválida. Vuelve a iniciar sesión.')
+        return
+      }
 
       if (!res.ok) {
         throw new Error('Error al guardar el auto')

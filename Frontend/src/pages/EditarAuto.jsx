@@ -53,6 +53,12 @@ function EditarAuto() {
     setMensaje('')
     setError('')
 
+    const token = localStorage.getItem('token')
+    if (!token) {
+      setError('Debes iniciar sesión para editar un auto.')
+      return
+    }
+
     const autoActualizado = {
       marca,
       modelo,
@@ -76,6 +82,11 @@ function EditarAuto() {
         body: JSON.stringify(autoActualizado),
       })
 
+      if (!res.status == 401) {
+        setError('Sesión inválida. Vuelve a iniciar sesión.')
+        return
+      }
+      
       if (!res.ok) {
         throw new Error('Error al actualizar')
       }
