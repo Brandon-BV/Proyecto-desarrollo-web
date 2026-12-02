@@ -1,16 +1,51 @@
-import autos from '../data/autos'
+import { useState } from 'react'
+import autosIniciales from '../data/autos'
 import TarjetaAuto from '../components/TarjetaAuto'
 
 function Catalogo() {
+  const [autos, setAutos] = useState(autosIniciales)
+  const [mensaje, setMensaje] = useState('')
+  const [error, setError] = useState('')
+
+  // funcion para eliminar un auto
+  const eliminarAuto = async (id) => {
+    const confirmar = window.confirm('¿Seguro que quieres eliminar este auto?')
+    if (!confirmar) return
+
+    setMensaje('')
+    setError('')
+
+    try {
+      const res = await fetch(`http://127.0.0.1:8000/api/autos/${id}/`, {
+        method: 'DELETE',
+      })
+
+      if (!res.ok) {
+        throw new Error('Error al eliminar')
+      }
+
+      // sacar el auto eliminado de la lista
+      setAutos(autos.filter(auto => auto.id !== id))
+      setMensaje('Auto eliminado correctamente.')
+    } catch (err) {
+      console.error(err)
+      setError('No se pudo eliminar el auto. Revisa la conexión con el backend.')
+    }
+  }
+
   return (
     <section className="seccion">
       <div className="container">
         <h1 className="mb-1">Catálogo</h1>
         <p className="texto-gris mb-4">{autos.length} vehículos disponibles</p>
+
+        {mensaje && <div className="alert alert-success">{mensaje}</div>}
+        {error && <div className="alert alert-danger">{error}</div>}
+
         <div className="row g-4">
           {autos.map(auto => (
             <div className="col-12 col-sm-6 col-lg-4" key={auto.id}>
-              <TarjetaAuto auto={auto} />
+              <TarjetaAuto auto={auto} onEliminar={eliminarAuto} />
             </div>
           ))}
         </div>
