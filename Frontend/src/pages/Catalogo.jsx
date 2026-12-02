@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import autosIniciales from '../data/autos'
 import TarjetaAuto from '../components/TarjetaAuto'
 
@@ -6,6 +6,16 @@ function Catalogo() {
   const [autos, setAutos] = useState(autosIniciales)
   const [mensaje, setMensaje] = useState('')
   const [error, setError] = useState('')
+
+  // puse esto "useEffect" que ejecuta automaticamente una sola vez cuando se abre la pag
+  //del catalogo ([] al final). Hace una peticion get al backend 
+  //usando [...autosIniciales,...data], mantiene los de prueba + autos nuevos
+  useEffect(() => {
+    fetch('http://127.0.0.1:8000/api/autos/')
+      .then(res => res.json())
+      .then(data => setAutos([...autosIniciales, ...data]))
+      .catch(() => setError('No se pudieron cargar los autos.'))
+  }, [])
 
   // funcion para eliminar un auto
   const eliminarAuto = async (id) => {
