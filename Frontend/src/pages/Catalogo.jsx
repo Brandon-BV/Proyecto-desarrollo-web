@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import TarjetaAuto from '../components/TarjetaAuto'
 
 function Catalogo() {
@@ -47,8 +48,15 @@ function Catalogo() {
   return (
     <section className="seccion">
       <div className="container">
-        <h1 className="mb-1">Catálogo</h1>
-        <p className="texto-gris mb-4">{autos.length} vehículos disponibles</p>
+        <div className="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h1 className="mb-1">Catálogo</h1>
+            <p className="texto-gris mb-0">{autos.length} vehículos disponibles</p>
+          </div>
+          <Link to="/registrar" className="btn btn-amarillo">
+            + Crear auto
+          </Link>
+        </div>
 
         {mensaje && <div className="alert alert-success">{mensaje}</div>}
         {error && <div className="alert alert-danger">{error}</div>}

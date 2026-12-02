@@ -4,6 +4,7 @@ import Inicio from './pages/Inicio'
 import Catalogo from './pages/Catalogo'
 import RegistrarAuto from './pages/RegistrarAuto'
 import EditarAuto from './pages/EditarAuto'
+import VerAuto from './pages/VerAuto'
 import Login from './pages/Login'
 import Footer from './components/Footer'
 
@@ -44,6 +45,14 @@ function App() {
             element={
               <RutaProtegida>
                 <EditarAuto />
+              </RutaProtegida>
+            }
+          />
+          <Route
+            path="/autos/:id"
+            element={
+              <RutaProtegida>
+                <VerAuto />
               </RutaProtegida>
             }
           />

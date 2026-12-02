@@ -14,6 +14,9 @@ function TarjetaAuto({ auto, onEliminar }) {
         <p className="mb-2">{auto.kilometraje.toLocaleString('es-CL')} km</p>
         <p className="precio mb-3">${auto.precio.toLocaleString('es-CL')}</p>
         <div className="d-flex gap-2">
+          <Link to={`/autos/${auto.id}`} className="btn btn-sm btn-outline-primary">
+            Ver
+          </Link>
           <Link to={`/editar/${auto.id}`} className="btn btn-sm btn-outline-dark">
             Editar
           </Link>
