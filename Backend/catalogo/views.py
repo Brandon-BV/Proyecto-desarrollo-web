@@ -11,12 +11,12 @@ from .serializers import AutoSerializer
 class AutoViewSet(viewsets.ModelViewSet):
     queryset = Auto.objects.all()
     serializer_class = AutoSerializer
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
-def login_espanol(request):
+def iniciar_sesion(request):
     usuario = request.data.get('usuario')
     contrasena = request.data.get('contrasena')
 
