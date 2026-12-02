@@ -5,11 +5,16 @@ function TarjetaAuto({ auto, onEliminar }) {
     <div className="card h-100 tarjeta-auto">
       <img
         src={auto.imagen}
-        className="card-img-top tarjeta-auto-img"
+        className={`card-img-top tarjeta-auto-img ${auto.disponible === false ? 'opacity-50' : ''}`}
         alt={`${auto.marca} ${auto.modelo}`}
       />
       <div className="card-body">
-        <p className="texto-gris small mb-1">{auto.anio} · {auto.combustible}</p>
+        <div className="d-flex justify-content-between align-items-center mb-1">
+          <p className="texto-gris small mb-0">{auto.anio} · {auto.combustible}</p>
+          {auto.disponible === false && (
+            <span className="badge bg-danger">No disponible</span>
+          )}
+        </div>
         <h5 className="card-title">{auto.marca} {auto.modelo}</h5>
         <p className="mb-2">{auto.kilometraje.toLocaleString('es-CL')} km</p>
         <p className="precio mb-3">${auto.precio.toLocaleString('es-CL')}</p>
