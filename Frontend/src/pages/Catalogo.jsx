@@ -1,19 +1,16 @@
 import { useState, useEffect } from 'react'
-import autosIniciales from '../data/autos'
 import TarjetaAuto from '../components/TarjetaAuto'
 
 function Catalogo() {
-  const [autos, setAutos] = useState(autosIniciales)
+  const [autos, setAutos] = useState([])
   const [mensaje, setMensaje] = useState('')
   const [error, setError] = useState('')
 
-  // puse esto "useEffect" que ejecuta automaticamente una sola vez cuando se abre la pag
-  //del catalogo ([] al final). Hace una peticion get al backend 
-  //usando [...autosIniciales,...data], mantiene los de prueba + autos nuevos
+  // cargar autos desde la API al abrir la pagina
   useEffect(() => {
     fetch('http://127.0.0.1:8000/api/autos/')
       .then(res => res.json())
-      .then(data => setAutos([...autosIniciales, ...data]))
+      .then(data => setAutos(data))
       .catch(() => setError('No se pudieron cargar los autos.'))
   }, [])
 
@@ -26,8 +23,12 @@ function Catalogo() {
     setError('')
 
     try {
+      const token = localStorage.getItem('token')
       const res = await fetch(`http://127.0.0.1:8000/api/autos/${id}/`, {
         method: 'DELETE',
+        headers: {
+          'Authorization': `Token ${token}`,
+        },
       })
 
       if (!res.ok) {

@@ -66,10 +66,12 @@ function EditarAuto() {
     }
 
     try {
+      const token = localStorage.getItem('token')
       const res = await fetch(`http://127.0.0.1:8000/api/autos/${id}/`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Token ${token}`,
         },
         body: JSON.stringify(autoActualizado),
       })
