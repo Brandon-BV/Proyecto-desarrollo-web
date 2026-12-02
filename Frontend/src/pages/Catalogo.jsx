@@ -4,7 +4,6 @@ import TarjetaAuto from '../components/TarjetaAuto'
 
 function Catalogo() {
   const [autos, setAutos] = useState([])
-  const [autos, setAutos] = useState([])
   const [mensaje, setMensaje] = useState('')
   const [error, setError] = useState('')
 
@@ -32,14 +31,7 @@ function Catalogo() {
       return
     }
 
-    const token = localStorage.getItem('token')
-    if (!token){
-      setError('Debes iniciar sesión para eliminar un auto.')
-      return
-    }
-
     try {
-      const token = localStorage.getItem('token')
       const res = await fetch(`http://127.0.0.1:8000/api/autos/${id}/`, {
         method: 'DELETE',
         headers: {
