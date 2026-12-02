@@ -4,6 +4,7 @@ import Inicio from './pages/Inicio'
 import Catalogo from './pages/Catalogo'
 import RegistrarAuto from './pages/RegistrarAuto'
 import EditarAuto from './pages/EditarAuto'
+import Login from './pages/Login'
 import Footer from './components/Footer'
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
           <Route path="/catalogo" element={<Catalogo />} />
           <Route path="/registrar" element={<RegistrarAuto />} />
           <Route path="/editar/:id" element={<EditarAuto />} />
+          <Route path="/login" element={<Login />} />
         </Routes>
       </main>
       <Footer />

@@ -16,7 +16,7 @@ class AutoViewSet(viewsets.ModelViewSet):
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
-def login_espanol(request):
+def iniciar_sesion(request):
     usuario = request.data.get('usuario')
     contrasena = request.data.get('contrasena')
 
