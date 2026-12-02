@@ -27,6 +27,9 @@ function Navbar() {
               <NavLink to="/catalogo" className="nav-link">Catálogo</NavLink>
             </li>
             <li className="nav-item">
+              <NavLink to="/registrar" className="nav-link">Registrar auto</NavLink>
+            </li>
+            <li className="nav-item">
               <NavLink to="/login" className="nav-link">Iniciar sesión</NavLink>
             </li>
           </ul>
