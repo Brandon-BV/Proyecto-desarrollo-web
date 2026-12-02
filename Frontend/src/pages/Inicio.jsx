@@ -1,8 +1,29 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import autos from '../data/autos'
 import TarjetaAuto from '../components/TarjetaAuto'
 
 function Inicio() {
+  const [autos, setAutos] = useState([])
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const cargarDestacados = async () => {
+      try {
+        const res = await fetch('http://127.0.0.1:8000/api/autos/')
+        if (!res.ok) {
+          throw new Error('Error al cargar destacados')
+        }
+        const data = await res.json()
+        setAutos(data)
+      } catch (err) {
+        console.error(err)
+        setError('No se pudieron cargar los vehículos destacados.')
+      }
+    }
+
+    cargarDestacados()
+  }, [])
+
   // los tres primeros como destacados
   const destacados = autos.slice(0, 3)
 
@@ -22,6 +43,7 @@ function Inicio() {
             <h2 className="mb-0">Destacados</h2>
             <Link to="/catalogo" className="titulo text-dark text-decoration-none">Ver todos →</Link>
           </div>
+          {error && <div className="alert alert-danger">{error}</div>}
           <div className="row g-4">
             {destacados.map(auto => (
               <div className="col-12 col-sm-6 col-lg-4" key={auto.id}>
