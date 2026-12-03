@@ -16,10 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from catalogo.views import iniciar_sesion
+from catalogo.views import iniciar_sesion, estado_servidor
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('catalogo.urls')),
     path('api/login/', iniciar_sesion, name='api_login'),
+    path('api/estado/', estado_servidor, name='api_estado'),
 ]
