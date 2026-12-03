@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API_URL } from '../api'
 
 function Login() {
   const [usuario, setUsuario] = useState('')
@@ -16,7 +17,7 @@ function Login() {
     setError('')
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/login/', {
+      const res = await fetch(`${API_URL}/login/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

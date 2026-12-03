@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import TarjetaAuto from '../components/TarjetaAuto'
+import { API_URL } from '../api'
 
 function Catalogo() {
   const [autos, setAutos] = useState([])
@@ -9,7 +10,7 @@ function Catalogo() {
 
   // cargar autos desde la API al abrir la pagina
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/autos/')
+    fetch(`${API_URL}/autos/`)
       .then(res => {
         if (!res.ok) throw new Error('Error al cargar')
         return res.json()})
@@ -32,14 +33,16 @@ function Catalogo() {
     }
 
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/autos/${id}/`, {
+      const res = await fetch(`${API_URL}/autos/${id}/`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Token ${token}`,
         },
       })
 
-      if (!res.status == 401) {
+      if (res.status === 401) {
+        localStorage.removeItem('token')
+        localStorage.removeItem('usuario')
         setError('Sesión inválida. Vuelve a iniciar sesión.')
         return
       }

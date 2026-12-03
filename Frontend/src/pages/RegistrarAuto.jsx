@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API_URL } from '../api'
 
 function RegistrarAuto() {
   // estados para los campos del auto
@@ -40,7 +41,7 @@ function RegistrarAuto() {
 
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://127.0.0.1:8000/api/autos/', {
+      const res = await fetch(`${API_URL}/autos/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -49,7 +50,9 @@ function RegistrarAuto() {
         body: JSON.stringify(nuevoAuto),
       })
 
-      if (!res.status == 401) {
+      if (res.status === 401) {
+        localStorage.removeItem('token')
+        localStorage.removeItem('usuario')
         setError('Sesión inválida. Vuelve a iniciar sesión.')
         return
       }
