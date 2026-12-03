@@ -5,17 +5,17 @@ import { API_URL } from '../api'
 
 const IMAGENES_PORTADA = [
   {
-    url: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80',
+    url: 'https://images.unsplash.com/photo-1632441730372-d8509de481d1?q=80&w=1920&auto=format&fit=crop',
     subtitulo: 'Autos usados seleccionados',
     titulo: 'Encuentra\ntu próximo auto',
   },
   {
-    url: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1920&q=80',
+    url: 'https://images.unsplash.com/photo-1506610654-064fbba4780c?q=80&w=1920&auto=format&fit=crop',
     subtitulo: 'Calidad y confianza garantizada',
     titulo: 'Conduce con\ntotal seguridad',
   },
   {
-    url: 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1920&q=80',
+    url: 'https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=1920&auto=format&fit=crop',
     subtitulo: 'Modelos inspeccionados',
     titulo: 'El estilo que\nbuscas hoy',
   },
