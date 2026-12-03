@@ -25,7 +25,7 @@ function TarjetaAuto({ auto, onEliminar }) {
             Ver
           </Link>
           {estaLogueado && (
-            <Link to={`/editar/${auto.id}`} className="btn btn-sm btn-outline-dark">
+            <Link to={`/editar/${auto.id}`} className="btn btn-sm btn-editar">
               Editar
             </Link>
           )}

@@ -296,6 +296,17 @@ h1, h2, h3, h4, h5, .titulo {
   color: #ffffff;
 }
 
+.tarjeta-auto .btn-editar {
+  border-color: #2563eb;
+  color: #60a5fa;
+}
+
+.tarjeta-auto .btn-editar:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
 .tarjeta-auto .btn-outline-danger {
   border-color: #c94a4a;
   color: #ff7b7b;
