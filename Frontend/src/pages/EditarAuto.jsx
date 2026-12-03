@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { API_URL } from '../api'
 
 function EditarAuto() {
   const { id } = useParams()
@@ -23,7 +24,7 @@ function EditarAuto() {
   useEffect(() => {
     const cargarAuto = async () => {
       try {
-        const res = await fetch(`http://127.0.0.1:8000/api/autos/${id}/`)
+        const res = await fetch(`${API_URL}/autos/${id}/`)
         if (!res.ok) {
           throw new Error('No se encontro el auto')
         }
@@ -73,7 +74,7 @@ function EditarAuto() {
 
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch(`http://127.0.0.1:8000/api/autos/${id}/`, {
+      const res = await fetch(`${API_URL}/autos/${id}/`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -82,7 +83,9 @@ function EditarAuto() {
         body: JSON.stringify(autoActualizado),
       })
 
-      if (!res.status == 401) {
+      if (res.status === 401) {
+        localStorage.removeItem('token')
+        localStorage.removeItem('usuario')
         setError('Sesión inválida. Vuelve a iniciar sesión.')
         return
       }

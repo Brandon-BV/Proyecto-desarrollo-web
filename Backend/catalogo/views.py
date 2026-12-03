@@ -33,3 +33,10 @@ def iniciar_sesion(request):
         {'error': 'Usuario o contraseña incorrectos'},
         status=status.HTTP_400_BAD_REQUEST
     )
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def estado_servidor(request):
+    return Response({
+        'estado': 'activo',
+        'mensaje': 'Backend funcionando correctamente'
+    })
