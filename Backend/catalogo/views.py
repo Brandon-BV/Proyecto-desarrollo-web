@@ -36,7 +36,8 @@ def iniciar_sesion(request):
 @api_view(['GET'])
 @permission_classes([AllowAny])
 def estado_servidor(request):
+    Auto.objects.exists()
     return Response({
         'estado': 'activo',
-        'mensaje': 'Backend funcionando correctamente'
+        'mensaje': 'Backend y base de datos funcionando correctamente'
     })
