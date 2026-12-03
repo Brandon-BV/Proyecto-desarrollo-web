@@ -63,29 +63,82 @@ h1, h2, h3, h4, h5, .titulo {
   color: #fff;
 }
 
-/* portada del inicio */
+/* portada del inicio con carrusel */
 .portada {
+  position: relative;
   min-height: 85vh;
-  background: var(--negro) url('/autos/portada.jpg') center / cover no-repeat;
+  background: var(--negro);
   color: #fff;
   display: flex;
   align-items: flex-end;
   padding: 80px 0;
+  overflow: hidden;
 }
 
-.portada h1 {
-  font-size: clamp(3rem, 9vw, 7rem);
-  line-height: 0.92;
+.portada-slide {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.9s ease-in-out, transform 6s ease-out;
+  z-index: 0;
 }
 
-.seccion {
-  padding: 80px 0;
+.portada-slide.activa {
+  opacity: 1;
+  transform: scale(1);
 }
 
-.seccion-gris {
-  background: var(--gris-claro);
+.portada-filtro {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(24, 24, 24, 0.92) 0%,
+    rgba(24, 24, 24, 0.55) 55%,
+    rgba(24, 24, 24, 0.35) 100%
+  );
+  z-index: 1;
 }
 
+.portada-contenido {
+  position: relative;
+  z-index: 2;
+}
+
+.portada-indicador {
+  width: 28px;
+  height: 4px;
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.3s ease, width 0.3s ease;
+}
+
+.portada-indicador.activo {
+  background: var(--amarillo);
+  width: 44px;
+}
+
+.btn-carrusel {
+  width: 42px;
+  height: 42px;
+  background: rgba(24, 24, 24, 0.75);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-carrusel:hover {
+  background: var(--amarillo);
+  color: var(--negro);
+  border-color: var(--amarillo);
+}
 /* tarjetas de autos */
 .tarjeta-auto {
   border: none;
