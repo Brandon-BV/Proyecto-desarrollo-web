@@ -8,7 +8,7 @@ function RegistrarAuto() {
   const [anio, setAnio] = useState('')
   const [precio, setPrecio] = useState('')
   const [kilometraje, setKilometraje] = useState('0')
-  const [combustible, setCombustible] = useState('Bencina')
+  const [combustible, setCombustible] = useState('BENCINA')
   const [imagenUrl, setImagenUrl] = useState('')
   const [descripcion, setDescripcion] = useState('')
   const [disponible, setDisponible] = useState(true)
@@ -43,7 +43,7 @@ function RegistrarAuto() {
           precio: Number(precio),
           kilometraje: Number(kilometraje),
           combustible,
-          imagen_url: imagenUrl,
+          imagen: imagenUrl,
           descripcion,
           disponible,
         }),
@@ -150,10 +150,10 @@ function RegistrarAuto() {
                       value={combustible}
                       onChange={(e) => setCombustible(e.target.value)}
                     >
-                      <option value="Bencina">Bencina</option>
-                      <option value="Diésel">Diésel</option>
-                      <option value="Híbrido">Híbrido</option>
-                      <option value="Eléctrico">Eléctrico</option>
+                      <option value="BENCINA">Bencina</option>
+                      <option value="DIESEL">Diésel</option>
+                      <option value="HIBRIDO">Híbrido</option>
+                      <option value="ELECTRICO">Eléctrico</option>
                     </select>
                   </div>
 
