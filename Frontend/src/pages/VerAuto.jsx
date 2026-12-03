@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 
 function VerAuto() {
   const { id } = useParams()
+  const estaLogueado = Boolean(localStorage.getItem('token'))
   const [auto, setAuto] = useState(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
@@ -57,9 +58,11 @@ function VerAuto() {
               </p>
 
               <div className="d-flex gap-2">
-                <Link to={`/editar/${auto.id}`} className="btn btn-amarillo">
-                  Editar
-                </Link>
+                {estaLogueado && (
+                  <Link to={`/editar/${auto.id}`} className="btn btn-amarillo">
+                    Editar
+                  </Link>
+                )}
                 <Link to="/catalogo" className="btn btn-outline-secondary d-flex align-items-center">
                   Volver al catálogo
                 </Link>

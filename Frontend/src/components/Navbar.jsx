@@ -1,10 +1,20 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
 
 function Navbar() {
+  const navigate = useNavigate()
+  useLocation() // para que se actualice al cambiar de ruta
+  const estaLogueado = Boolean(localStorage.getItem('token'))
+
+  const cerrarSesion = () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('usuario')
+    navigate('/login')
+  }
+
   return (
     <nav className="navbar navbar-expand-lg navbar-dark barra">
       <div className="container">
-        <Link to="/" className="marca">Venta de Autos</Link>
+        <Link to="/" className="marca">Concesionario de Autos</Link>
 
         <button
           className="navbar-toggler"
@@ -30,7 +40,17 @@ function Navbar() {
               <NavLink to="/registrar" className="nav-link">Registrar auto</NavLink>
             </li>
             <li className="nav-item">
-              <NavLink to="/login" className="nav-link">Iniciar sesión</NavLink>
+              {estaLogueado ? (
+                <button
+                  type="button"
+                  onClick={cerrarSesion}
+                  className="nav-link btn btn-link"
+                >
+                  Cerrar sesión
+                </button>
+              ) : (
+                <NavLink to="/login" className="nav-link">Iniciar sesión</NavLink>
+              )}
             </li>
           </ul>
         </div>

@@ -16,7 +16,7 @@ function Footer() {
       <div className="container">
         <div className="row g-4">
           <div className="col-12 col-md-4">
-            <Link to="/" className="marca">Venta de Autos</Link>
+            <Link to="/" className="marca">Concesionario de Autos</Link>
             <p className="texto-gris mt-2">Autos usados revisados y listos para entregar.</p>
           </div>
 
@@ -40,7 +40,7 @@ function Footer() {
           </div>
         </div>
 
-        <p className="pie-derechos">© {anio} Venta de Autos</p>
+        <p className="pie-derechos">© {anio} Concesionario de Autos</p>
       </div>
     </footer>
   )

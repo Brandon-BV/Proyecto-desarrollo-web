@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 
 function TarjetaAuto({ auto, onEliminar }) {
+  const estaLogueado = Boolean(localStorage.getItem('token'))
+
   return (
     <div className="card h-100 tarjeta-auto">
       <img
@@ -22,9 +24,11 @@ function TarjetaAuto({ auto, onEliminar }) {
           <Link to={`/autos/${auto.id}`} className="btn btn-sm btn-outline-primary">
             Ver
           </Link>
-          <Link to={`/editar/${auto.id}`} className="btn btn-sm btn-outline-dark">
-            Editar
-          </Link>
+          {estaLogueado && (
+            <Link to={`/editar/${auto.id}`} className="btn btn-sm btn-outline-dark">
+              Editar
+            </Link>
+          )}
           {onEliminar && (
             <button
               type="button"
