@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import TarjetaAuto from '../components/TarjetaAuto'
+import { API_URL } from '../api'
 
 function Inicio() {
   const [autos, setAutos] = useState([])
@@ -9,7 +10,7 @@ function Inicio() {
   useEffect(() => {
     const cargarDestacados = async () => {
       try {
-        const res = await fetch('http://127.0.0.1:8000/api/autos/')
+        const res = await fetch(`${API_URL}/autos/`)
         if (!res.ok) {
           throw new Error('Error al cargar destacados')
         }
